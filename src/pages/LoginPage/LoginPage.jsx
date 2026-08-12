@@ -1,11 +1,17 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { login } from '../../api/auth';
+import Button from '../../components/Button/Button';
 
 function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
+  const emailInputRef = useRef(null);
+
+  useEffect(() => {
+    emailInputRef.current.focus();
+  }, []);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -26,6 +32,7 @@ function LoginPage() {
       <h1>Iniciar sesión</h1>
       <form onSubmit={handleSubmit}>
         <input
+          ref={emailInputRef}
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -37,7 +44,7 @@ function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Contraseña"
         />
-        <button type="submit">Entrar</button>
+        <Button type="submit">Entrar</Button>
       </form>
       {error && <p>{error}</p>}
       {success && <p>¡Sesión iniciada correctamente!</p>}

@@ -1,4 +1,5 @@
 import { useProducts } from '../../hooks/useProducts';
+import ProductCard from '../../components/ProductCard/ProductCard';
 
 function ProductsPage() {
   const { data, loading, error } = useProducts();
@@ -9,13 +10,11 @@ function ProductsPage() {
   return (
     <div>
       <h1>Catálogo de productos</h1>
-      <ul>
+      <div className="product-grid">
         {data.map((product) => (
-          <li key={product.id}>
-            {product.name} - {product.price}€
-          </li>
+          <ProductCard key={product.id} product={product} />
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
