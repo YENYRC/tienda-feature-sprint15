@@ -5,6 +5,10 @@ import ProductDetailPage from '../pages/ProductDetailPage/ProductDetailPage';
 import LoginPage from '../pages/LoginPage/LoginPage';
 import RegisterPage from '../pages/RegisterPage/RegisterPage';
 import NotFoundPage from '../pages/NotFoundPage/NotFoundPage';
+import CartPage from '../pages/CartPage/CartPage';
+import WishlistPage from '../pages/WishlistPage/WishlistPage';
+import ProfilePage from '../pages/ProfilePage/ProfilePage';
+import PrivateRoute from '../components/PrivateRoute/PrivateRoute';
 
 function AppRouter() {
   return (
@@ -15,6 +19,30 @@ function AppRouter() {
         <Route path="/products/:id" element={<ProductDetailPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route
+          path="/cart"
+          element={
+            <PrivateRoute>
+              <CartPage />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/wishlist"
+          element={
+            <PrivateRoute>
+              <WishlistPage />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <PrivateRoute>
+              <ProfilePage />
+            </PrivateRoute>
+          }
+        />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

@@ -1,27 +1,34 @@
-import { useState } from 'react';
-import { register } from '../../api/auth';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { registerThunk } from '../../store/authSlice';
 
 function RegisterPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [error, setError] = useState(null);
+  const [localError, setLocalError] = useState(null);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { loading, error, token } = useSelector((state) => state.auth);
+
+  useEffect(() => {
+    if (token) {
+      navigate('/');
+    }
+  }, [token, navigate]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setError(null);
+    setLocalError(null);
 
     if (password !== confirmPassword) {
-      setError('Las contraseñas no coinciden');
+      setLocalError('Las contraseñas no coinciden');
       return;
     }
 
-    try {
-      await register({ name, email, password });
-    } catch (err) {
-      setError('No se pudo completar el registro');
-    }
+    dispatch(registerThunk({ name, email, password }));
   };
 
   return (
@@ -52,9 +59,11 @@ function RegisterPage() {
           onChange={(e) => setConfirmPassword(e.target.value)}
           placeholder="Confirmar contraseña"
         />
-        <button type="submit">Registrarse</button>
+        <button type="submit" disabled={loading}>
+          {loading ? 'Registrando...' : 'Registrarse'}
+        </button>
       </form>
-      {error && <p>{error}</p>}
+      {(localError || error) && <p>{localError || error}</p>}
     </div>
   );
 }
